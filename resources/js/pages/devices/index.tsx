@@ -50,19 +50,19 @@ export default function DevicesIndex({ devices }: { devices: Paginated<Device> }
                                     {devices.data.map((device) => (
                                         <article key={device.id} className="rounded-lg border p-4 transition-colors hover:bg-muted/30">
                                             <div className="flex items-start justify-between gap-3">
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex min-w-0 items-center gap-3">
                                                     <span className="rounded-md bg-muted p-2.5 text-muted-foreground"><Laptop className="size-5" /></span>
-                                                    <div>
-                                                        <h2 className="font-medium">{device.brand} {device.model}</h2>
+                                                    <div className="min-w-0">
+                                                        <h2 className="break-words font-medium">{device.brand} {device.model}</h2>
                                                         <p className="text-sm text-muted-foreground">{device.customer.name}</p>
                                                     </div>
                                                 </div>
-                                                {device.device_type && <Badge variant="secondary">{device.device_type}</Badge>}
+                                                {device.device_type && <Badge variant="secondary" className="shrink-0">{device.device_type}</Badge>}
                                             </div>
                                             <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
                                                 <div>
                                                     <dt className="text-xs text-muted-foreground">Serial number</dt>
-                                                    <dd className="mt-1 font-mono text-xs">{device.serial_number}</dd>
+                                                    <dd className="mt-1 break-all font-mono text-xs">{device.serial_number}</dd>
                                                 </div>
                                                 <div>
                                                     <dt className="text-xs text-muted-foreground">Purchased</dt>

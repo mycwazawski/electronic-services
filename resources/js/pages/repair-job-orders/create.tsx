@@ -147,7 +147,10 @@ export default function CreateRepairJobOrder({ customers, devices, technicians }
                                         No technician specializes in {selectedDevice?.device_type}. Add a technician with a matching specialty.
                                     </p>
                                 )}
-                                <Field label="Completion date" id="completion_date" type="date" value={data.completion_date} error={errors.completion_date} onChange={(value) => setData('completion_date', value)} min={today} />
+                                <div className="grid gap-2">
+                                    <Field label="Completion date" id="completion_date" type="date" value={data.completion_date} error={errors.completion_date} onChange={(value) => setData('completion_date', value)} min={today} />
+                                    <p className="text-muted-foreground text-xs">A one-year warranty starts on the completion date and expires one year later.</p>
+                                </div>
                                 <div className="grid gap-2 sm:col-span-2">
                                     <Label htmlFor="reported_issue">Reported issue</Label>
                                     <textarea id="reported_issue" required maxLength={2000} value={data.reported_issue} onChange={(event) => setData('reported_issue', event.target.value)} placeholder="Describe the issue reported by the customer..." className="min-h-28 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring" />

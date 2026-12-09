@@ -95,4 +95,33 @@ class DeviceTextFieldValidationTest extends TestCase
         $this->put("/devices/{$device->id}", ['device_type' => 'Phone 2'])
             ->assertSessionHasErrors('device_type');
     }
+
+    public function test_purchase_date_cannot_be_in_the_future_on_create_or_update(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $customer = Customer::create(['name' => 'Test Customer']);
+        $device = Device::create([
+            'customer_id' => $customer->id,
+            'brand' => 'Test',
+            'model' => 'Device',
+            'serial_number' => 'TEST-PURCHASE-DATE',
+        ]);
+        $futureDate = now()->addDay()->toDateString();
+        $deviceData = [
+            'customer_id' => $customer->id,
+            'brand' => 'Test',
+            'model' => 'Device',
+            'serial_number' => 'TEST-PURCHASE-DATE-2',
+            'purchase_date' => $futureDate,
+        ];
+
+        $this->post('/devices', $deviceData)
+            ->assertSessionHasErrors('purchase_date');
+
+        $this->put("/devices/{$device->id}", ['purchase_date' => $futureDate])
+            ->assertSessionHasErrors('purchase_date');
+
+        $this->post('/devices', [...$deviceData, 'serial_number' => 'TEST-PURCHASE-DATE-3', 'purchase_date' => now()->toDateString()])
+            ->assertRedirect('/devices');
+    }
 }

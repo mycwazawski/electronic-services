@@ -20,7 +20,7 @@ class StoreDeviceRequest extends FormRequest
             'model' => ['required', 'string', 'max:20'],
             'device_type' => ['nullable', 'string', 'max:20', 'regex:/^[A-Za-z ]+$/'],
             'serial_number' => ['required', 'string', 'max:20', 'unique:devices,serial_number'],
-            'purchase_date' => ['nullable', 'date'],
+            'purchase_date' => ['nullable', 'date', 'before_or_equal:today'],
         ];
     }
 
@@ -34,6 +34,7 @@ class StoreDeviceRequest extends FormRequest
             'device_type.max' => 'The device type may not be longer than 20 characters.',
             'device_type.regex' => 'The device type may contain letters and spaces only.',
             'serial_number.max' => 'The serial number may not be longer than 20 characters.',
+            'purchase_date.before_or_equal' => 'The purchase date cannot be in the future.',
         ];
     }
 }

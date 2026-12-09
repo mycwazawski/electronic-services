@@ -32,6 +32,13 @@ class RepairJobOrder extends Model
         'completion_date' => 'date',
     ];
 
+    protected $appends = ['warranty_expires_on'];
+
+    public function getWarrantyExpiresOnAttribute(): ?string
+    {
+        return $this->completion_date?->copy()->addYearNoOverflow()->toDateString();
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);

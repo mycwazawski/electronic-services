@@ -29,7 +29,7 @@ class UpdateDeviceRequest extends FormRequest
                 'max:20',
                 Rule::unique('devices', 'serial_number')->ignore($deviceId),
             ],
-            'purchase_date' => ['nullable', 'date'],
+            'purchase_date' => ['nullable', 'date', 'before_or_equal:today'],
         ];
     }
 
@@ -41,6 +41,7 @@ class UpdateDeviceRequest extends FormRequest
             'device_type.max' => 'The device type may not be longer than 20 characters.',
             'device_type.regex' => 'The device type may contain letters and spaces only.',
             'serial_number.max' => 'The serial number may not be longer than 20 characters.',
+            'purchase_date.before_or_equal' => 'The purchase date cannot be in the future.',
         ];
     }
 }

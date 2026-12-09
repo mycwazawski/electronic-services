@@ -14,6 +14,7 @@ type JobOrder = {
     job_status: string;
     total_repair_cost: string;
     completion_date: string | null;
+    warranty_expires_on: string | null;
     customer: { id: number; name: string };
     device: { id: number; brand: string; model: string; serial_number: string };
     technician: { id: number; name: string };
@@ -85,7 +86,7 @@ export default function RepairJobOrdersIndex({ jobOrders, showCompletedHistory }
                         {jobOrders.data.length ? (
                             <>
                                 <div className="overflow-x-auto">
-                                    <table className="w-full min-w-[850px] text-left text-sm">
+                                    <table className="w-full min-w-237.5 text-left text-sm">
                                         <thead>
                                             <tr className="text-muted-foreground border-y text-xs">
                                                 <th className="py-3 pr-4 font-medium">Job order</th>
@@ -93,6 +94,7 @@ export default function RepairJobOrdersIndex({ jobOrders, showCompletedHistory }
                                                 <th className="px-4 py-3 font-medium">Reported issue</th>
                                                 <th className="px-4 py-3 font-medium">Technician</th>
                                                 <th className="px-4 py-3 font-medium">Status</th>
+                                                <th className="px-4 py-3 font-medium">Warranty through</th>
                                                 {showCompletedHistory && <th className="px-4 py-3 font-medium">Completed on</th>}
                                                 <th className="py-3 pl-4 text-right font-medium">Total</th>
                                             </tr>
@@ -111,6 +113,9 @@ export default function RepairJobOrdersIndex({ jobOrders, showCompletedHistory }
                                                     <td className="px-4 py-4">{job.technician.name}</td>
                                                     <td className="px-4 py-4">
                                                         <JobStatusSelect job={job} />
+                                                    </td>
+                                                    <td className="text-muted-foreground px-4 py-4">
+                                                        {job.warranty_expires_on ? formatDate(job.warranty_expires_on) : '—'}
                                                     </td>
                                                     {showCompletedHistory && (
                                                         <td className="text-muted-foreground px-4 py-4">

@@ -125,6 +125,21 @@ class RepairJobOrderStatusTest extends TestCase
         ])->assertRedirect('/repair-job-orders');
     }
 
+    public function test_repair_job_warranty_expires_one_year_after_its_completion_date(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $jobOrder = $this->createJobOrder();
+        $completionDate = now()->addWeek();
+        $jobOrder->forceFill(['completion_date' => $completionDate->toDateString()])->save();
+        $warrantyExpiresOn = $completionDate->copy()->addYearNoOverflow()->toDateString();
+
+        $this->get('/repair-job-orders')->assertInertia(fn (Assert $page) => $page
+            ->component('repair-job-orders/index')
+            ->where('jobOrders.data.0.id', $jobOrder->id)
+            ->where('jobOrders.data.0.warranty_expires_on', $warrantyExpiresOn)
+        );
+    }
+
     public function test_parts_and_labor_cost_must_be_greater_than_zero(): void
     {
         $this->actingAs(User::factory()->create());
